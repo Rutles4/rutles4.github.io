@@ -3,69 +3,146 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Zehao Wu, a software engineering undergraduate at Nanjing University working on software security and automated testing.">
-  <title>Zehao Wu | Software Security</title>
+  <meta name="description" content="Zehao Wu’s academic homepage. Software security, AI for security, automated software testing, and AI robustness.">
+  <title>Zehao Wu</title>
   <style>
     :root {
       color-scheme: light;
-      font: 17px/1.65 system-ui, sans-serif;
-      color: #222a31;
-      background: #faf9f6;
-      --muted: #505c65;
-      --accent: #075957;
-      --rule: #d9dedb;
+      --ink: #182932;
+      --muted: #4f6066;
+      --paper: #f8f8f3;
+      --line: #d7ddd4;
+      --accent: #0c5d52;
+      --hero: #172f35;
+      --hero-text: #e9f1ec;
+      --hero-link: #bde3d2;
+      font: 16px/1.65 system-ui, sans-serif;
     }
 
-    body { margin: 0; border-top: 5px solid var(--accent); }
-    main { max-width: 44rem; margin: 0 auto; padding: clamp(2rem, 8vw, 5rem) 1.25rem 3rem; }
-    h1, h2 { font-family: Georgia, serif; line-height: 1.15; }
-    h1 { font-size: clamp(2.75rem, 9vw, 4.25rem); margin: 0 0 0.35rem; font-weight: 500; }
-    h2 { font-size: 1.65rem; margin: 0 0 1.2rem; }
-    h3 { font-size: 1.02rem; margin: 0 0 0.15rem; line-height: 1.4; }
-    p { margin: 0 0 1rem; }
-    a { color: var(--accent); text-underline-offset: 0.2em; }
-    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
-    nav { display: flex; align-items: center; flex-wrap: wrap; gap: 0.6rem 1.2rem; }
-    nav a:first-child { padding: 0.28rem 0.8rem; border-radius: 0.3rem; color: #fff; background: var(--accent); text-decoration: none; }
-    nav a:first-child:hover { background: #104544; }
-    .affiliation, .details { color: var(--muted); }
-    section { margin-top: 2.65rem; padding-top: 1.5rem; border-top: 1px solid var(--rule); }
-    article + article { margin-top: 1.35rem; }
-    article p { margin-bottom: 0.3rem; }
-    .details { font-size: 0.87rem; }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); }
+    h1, h2, h3, p, dl, ul { margin: 0; }
+    a { color: var(--accent); text-underline-offset: 0.22em; }
+    a:hover { text-decoration-thickness: 0.13em; }
+    a:focus-visible { outline: 2px solid currentColor; outline-offset: 5px; }
+    .wrap { width: min(65rem, calc(100% - clamp(2.5rem, 9vw, 8rem))); margin-inline: auto; }
+
+    .masthead { background: var(--hero); color: var(--hero-text); }
+    .masthead .wrap { padding-block: clamp(3rem, 8vw, 6rem) clamp(2.8rem, 6vw, 4.5rem); }
+    h1, h2 { font-family: Georgia, 'Times New Roman', serif; font-weight: 400; }
+    h1 { font-size: clamp(3.75rem, 9vw, 6.5rem); line-height: 0.98; letter-spacing: -0.055em; }
+    .intro { max-width: 41rem; margin-top: 1.45rem; font-size: clamp(1.06rem, 2vw, 1.24rem); line-height: 1.55; }
+    .contact { display: flex; align-items: center; flex-wrap: wrap; gap: 0.7rem 1.35rem; margin-top: 1.65rem; }
+    .contact a { color: var(--hero-link); font-size: 0.88rem; font-weight: 650; }
+    .contact .cv { background: var(--hero-link); color: var(--hero); padding: 0.42rem 0.8rem; border-radius: 0.25rem; text-decoration: none; }
+    .contact .cv:hover { background: white; }
+
+    .layout { display: grid; grid-template-columns: minmax(12.5rem, 0.88fr) minmax(0, 2fr); gap: clamp(2rem, 6vw, 5rem); padding-block: clamp(2.5rem, 6vw, 4rem) 4rem; }
+    .profile { border-right: 1px solid var(--line); padding-right: clamp(1rem, 3vw, 2rem); }
+    .profile section + section, .research section + section { margin-top: 2.2rem; }
+    h2 { font-size: clamp(1.55rem, 2.75vw, 2.05rem); line-height: 1.15; margin-bottom: 0.85rem; }
+    .profile h2 { font-size: 1.55rem; }
+    h3 { font-size: 1rem; line-height: 1.45; }
+    .degree, .period, .topic-list, .affiliation p { font-size: 0.92rem; color: var(--muted); }
+    .degree { margin-block: 0.32rem; }
+    .topic-list { padding-left: 1.1rem; }
+    .topic-list li { padding-left: 0.12rem; }
+    .topic-list li + li { margin-top: 0.32rem; }
+    .topic-list li::marker { color: var(--accent); }
+    .affiliation + .affiliation { margin-top: 1rem; }
+
+    .publication { padding: 1.25rem clamp(1rem, 3vw, 1.6rem); background: #fff; border: 1px solid var(--line); border-left: 3px solid var(--accent); }
+    .publication h3 { font: 400 clamp(1.3rem, 3vw, 1.76rem)/1.26 Georgia, 'Times New Roman', serif; }
+    .publication h3 strong { font-weight: 600; }
+    .publication dl { display: flex; flex-wrap: wrap; gap: 0.65rem 1.55rem; margin-block: 1rem; }
+    .publication dt { color: var(--muted); font-size: 0.74rem; }
+    .publication dd { margin: 0; font-size: 0.86rem; font-weight: 650; }
+    .narrative { font-size: 0.94rem; }
+    .project { border-top: 1px solid var(--line); padding-block: 1rem; }
+    .project h3 { margin-bottom: 0.28rem; }
+    .project .period { margin-bottom: 0.32rem; }
+
+    @media (max-width: 44rem) {
+      .layout { grid-template-columns: minmax(0, 1fr); }
+      .profile { border-right: 0; border-bottom: 1px solid var(--line); padding: 0 0 1.8rem; }
+      .profile section + section { margin-top: 1.4rem; }
+    }
   </style>
 </head>
 <body>
-  <main>
-    <header>
+  <header class="masthead">
+    <div class="wrap">
       <h1>Zehao Wu</h1>
-      <p class="affiliation">Software Engineering undergraduate · Nanjing University</p>
-      <p>I study software security, AI-assisted security analysis, and automated testing. I’m interested in how we can tell whether an automated security test’s result reflects what actually happened in the system.</p>
-      <nav aria-label="Professional links">
-        <a href="cv.pdf">CV (PDF)</a>
+      <p class="intro">I work on making automated security tests more reliable. I’m interested in how we can verify that a test result reflects what actually happened in the system.</p>
+      <nav class="contact" aria-label="Professional links">
+        <a class="cv" href="cv.pdf">CV (PDF)</a>
         <a href="https://github.com/Rutles4">GitHub</a>
         <a href="mailto:zehaowu@smail.nju.edu.cn">Email</a>
       </nav>
-    </header>
+    </div>
+  </header>
 
-    <section aria-labelledby="research">
-      <h2 id="research">Selected research</h2>
-      <article>
-        <h3>Toward Reliable Testing on Web Application Firewalls with Hallucination-Aware Reinforcement Learning</h3>
-        <p class="details">ReMIX · AAAI 2027 · Accepted · First author</p>
-        <p>I led the design and evaluation of an automated testing approach that checks whether firewall test outcomes are supported by observed application behavior.</p>
-      </article>
-      <article>
-        <h3>Vulnerability Detection and Protection for API Security Gateways</h3>
-        <p class="details">National-Level Innovation &amp; Entrepreneurship Training Program · Nanjing University</p>
-        <p>I work on evaluating detection models and studying LLM-assisted software repair for API security gateways.</p>
-      </article>
-      <article>
-        <h3>Robustness testing for camera–LiDAR perception</h3>
-        <p class="details">Software Engineering Group · Nanjing University</p>
-        <p>I contribute simulation components for evaluating the robustness of multimodal perception systems.</p>
-      </article>
-    </section>
+  <main class="wrap layout">
+    <div class="profile">
+      <section aria-labelledby="education">
+        <h2 id="education">Education</h2>
+        <h3><a href="https://www.nju.edu.cn/en/">Nanjing University</a></h3>
+        <p class="degree">B.Eng. in Software Engineering</p>
+        <p class="period">September 2024 – expected 2028</p>
+      </section>
+
+      <section aria-labelledby="interests">
+        <h2 id="interests">Research interests</h2>
+        <ul class="topic-list">
+          <li>Software security</li>
+          <li>AI for security</li>
+          <li>Automated software testing</li>
+          <li>AI robustness</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="experience">
+        <h2 id="experience">Research experience</h2>
+        <div class="affiliation">
+          <h3><a href="https://www.nju.edu.cn/en/">Nanjing University</a></h3>
+          <p>DevOps+ Research Laboratory</p>
+          <p>Software Engineering Group</p>
+        </div>
+        <div class="affiliation">
+          <h3><a href="https://cse.hkust.edu.hk/">Hong Kong University of Science and Technology</a></h3>
+          <p>Vision and Graphics Group</p>
+        </div>
+      </section>
+    </div>
+
+    <div class="research">
+      <section aria-labelledby="publications">
+        <h2 id="publications">Publications</h2>
+        <article class="publication">
+          <h3><strong>ReMIX</strong><br>Toward Reliable Testing on Web Application Firewalls with Hallucination-Aware Reinforcement Learning</h3>
+          <dl>
+            <div><dt>Conference</dt><dd>AAAI 2027</dd></div>
+            <div><dt>Status</dt><dd>Accepted</dd></div>
+            <div><dt>Authorship</dt><dd>First author</dd></div>
+          </dl>
+          <p class="narrative">I led the design and evaluation of a reinforcement learning approach that checks whether firewall test outcomes reflect observed application behavior.</p>
+        </article>
+      </section>
+
+      <section aria-labelledby="projects">
+        <h2 id="projects">Research projects</h2>
+        <article class="project">
+          <h3>Vulnerability Detection and Protection for API Security Gateways</h3>
+          <p class="period">National-Level Innovation &amp; Entrepreneurship Training Program</p>
+          <p class="narrative">I evaluate detection models and study LLM-assisted software repair for API security gateways.</p>
+        </article>
+        <article class="project">
+          <h3>MultiAdv: Robustness Testing for Camera–LiDAR Perception</h3>
+          <p class="period">Manuscript in preparation</p>
+          <p class="narrative">I build camera and LiDAR simulation components for evaluating multimodal perception systems.</p>
+        </article>
+      </section>
+    </div>
   </main>
 </body>
 </html>
