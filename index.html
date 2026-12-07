@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Zehao Wu, a software engineering undergraduate at Nanjing University working on software security and automated testing.">
+  <title>Zehao Wu | Software Security</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font: 17px/1.65 system-ui, sans-serif;
+      color: #222a31;
+      background: #faf9f6;
+      --muted: #505c65;
+      --accent: #075957;
+      --rule: #d9dedb;
+    }
+
+    body { margin: 0; border-top: 5px solid var(--accent); }
+    main { max-width: 44rem; margin: 0 auto; padding: clamp(2rem, 8vw, 5rem) 1.25rem 3rem; }
+    h1, h2 { font-family: Georgia, serif; line-height: 1.15; }
+    h1 { font-size: clamp(2.75rem, 9vw, 4.25rem); margin: 0 0 0.35rem; font-weight: 500; }
+    h2 { font-size: 1.65rem; margin: 0 0 1.2rem; }
+    h3 { font-size: 1.02rem; margin: 0 0 0.15rem; line-height: 1.4; }
+    p { margin: 0 0 1rem; }
+    a { color: var(--accent); text-underline-offset: 0.2em; }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+    nav { display: flex; align-items: center; flex-wrap: wrap; gap: 0.6rem 1.2rem; }
+    nav a:first-child { padding: 0.28rem 0.8rem; border-radius: 0.3rem; color: #fff; background: var(--accent); text-decoration: none; }
+    nav a:first-child:hover { background: #104544; }
+    .affiliation, .details { color: var(--muted); }
+    section { margin-top: 2.65rem; padding-top: 1.5rem; border-top: 1px solid var(--rule); }
+    article + article { margin-top: 1.35rem; }
+    article p { margin-bottom: 0.3rem; }
+    .details { font-size: 0.87rem; }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Zehao Wu</h1>
+      <p class="affiliation">Software Engineering undergraduate · Nanjing University</p>
+      <p>I study software security, AI-assisted security analysis, and automated testing. I’m interested in how we can tell whether an automated security test’s result reflects what actually happened in the system.</p>
+      <nav aria-label="Professional links">
+        <a href="cv.pdf">CV (PDF)</a>
+        <a href="https://github.com/Rutles4">GitHub</a>
+        <a href="mailto:zehaowu@smail.nju.edu.cn">Email</a>
+      </nav>
+    </header>
+
+    <section aria-labelledby="research">
+      <h2 id="research">Selected research</h2>
+      <article>
+        <h3>Toward Reliable Testing on Web Application Firewalls with Hallucination-Aware Reinforcement Learning</h3>
+        <p class="details">ReMIX · AAAI 2027 · Accepted · First author</p>
+        <p>I led the design and evaluation of an automated testing approach that checks whether firewall test outcomes are supported by observed application behavior.</p>
+      </article>
+      <article>
+        <h3>Vulnerability Detection and Protection for API Security Gateways</h3>
+        <p class="details">National-Level Innovation &amp; Entrepreneurship Training Program · Nanjing University</p>
+        <p>I work on evaluating detection models and studying LLM-assisted software repair for API security gateways.</p>
+      </article>
+      <article>
+        <h3>Robustness testing for camera–LiDAR perception</h3>
+        <p class="details">Software Engineering Group · Nanjing University</p>
+        <p>I contribute simulation components for evaluating the robustness of multimodal perception systems.</p>
+      </article>
+    </section>
+  </main>
+</body>
+</html>
