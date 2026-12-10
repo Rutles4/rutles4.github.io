@@ -31,7 +31,7 @@ h1 { font: 400 clamp(3.5rem, 7vw, 6rem)/1 var(--serif); letter-spacing: -.055em;
 .intro { grid-column: 2; font: 400 clamp(1.12rem, 1.6vw, 1.33rem)/1.55 var(--serif); }
 .contact { grid-column: 1 / -1; display: flex; align-items: center; gap: 1.5rem; margin-top: 2rem; }
 .contact a { display: inline-flex; align-items: center; gap: .45rem; min-height: 2.75rem; }
-.contact svg { width: 1.15rem; height: 1.15rem; }
+.contact svg { flex: none; }
 @media (max-width: 36rem) {
   .contact a span { display: none; }
   .contact a { min-width: 2.75rem; justify-content: center; }
